@@ -5322,28 +5322,785 @@
       "config": {
         "layersConfig": [
           {
-            "id": "dataSource_21-1958bd5ca68-layer-241-194ce115263-layer-137-1",
-            "name": "WRI HASP",
+            "id": "dataSource_21-wri_cop_board-wri_cop_board_wa-1",
+            "name": "Work Assignments",
             "useDataSource": {
-              "dataSourceId": "dataSource_21-1958bd5ca68-layer-241-194ce115263-layer-137",
-              "mainDataSourceId": "dataSource_21-1958bd5ca68-layer-241-194ce115263-layer-137",
+              "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_wa",
+              "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_wa",
               "rootDataSourceId": "dataSource_21",
               "fields": [
-                "project_name",
-                "date",
-                "safety_officer",
-                "sofr_phone",
-                "weather_conditions",
-                "hospital_name",
-                "hospital_phone",
-                "protection_type",
-                "track_numbers",
-                "track_limits_start",
-                "track_limits_end",
-                "track_time_start",
-                "track_time_end",
-                "eic_name",
-                "eic_phone"
+                "wa_status",
+                "division",
+                "assigned_to",
+                "location_name",
+                "title",
+                "priority",
+                "start_time",
+                "end_time"
+              ]
+            },
+            "allFields": [
+              {
+                "jimuName": "OBJECTID",
+                "name": "OBJECTID",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeOID",
+                "alias": "OBJECTID"
+              },
+              {
+                "jimuName": "GlobalID",
+                "name": "GlobalID",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGlobalID",
+                "alias": "GlobalID"
+              },
+              {
+                "jimuName": "assignment_id",
+                "name": "assignment_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Assignment ID"
+              },
+              {
+                "jimuName": "title",
+                "name": "title",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Assignment"
+              },
+              {
+                "jimuName": "location_name",
+                "name": "location_name",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Location"
+              },
+              {
+                "jimuName": "branch",
+                "name": "branch",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Branch"
+              },
+              {
+                "jimuName": "division",
+                "name": "division",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Division / Group"
+              },
+              {
+                "jimuName": "tf_unit_id",
+                "name": "tf_unit_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Task Force / Unit ID"
+              },
+              {
+                "jimuName": "assigned_to",
+                "name": "assigned_to",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Assigned To"
+              },
+              {
+                "jimuName": "priority",
+                "name": "priority",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Priority"
+              },
+              {
+                "jimuName": "wa_status",
+                "name": "wa_status",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Status"
+              },
+              {
+                "jimuName": "start_time",
+                "name": "start_time",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Start",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "end_time",
+                "name": "end_time",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "End",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "description",
+                "name": "description",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Description"
+              },
+              {
+                "jimuName": "special_instructions",
+                "name": "special_instructions",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Special Instructions"
+              },
+              {
+                "jimuName": "recon_guid",
+                "name": "recon_guid",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGUID",
+                "alias": "Recon Point GUID"
+              },
+              {
+                "jimuName": "incident_guid",
+                "name": "incident_guid",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGUID",
+                "alias": "Incident GUID"
+              },
+              {
+                "jimuName": "client",
+                "name": "client",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Client"
+              },
+              {
+                "jimuName": "incident_id",
+                "name": "incident_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Incident ID"
+              },
+              {
+                "jimuName": "op_period",
+                "name": "op_period",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeSmallInteger",
+                "alias": "Operational Period"
+              },
+              {
+                "jimuName": "created_by",
+                "name": "created_by",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Created By"
+              },
+              {
+                "jimuName": "created_date",
+                "name": "created_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Created Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "modified_by",
+                "name": "modified_by",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Modified By"
+              },
+              {
+                "jimuName": "modified_date",
+                "name": "modified_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Modified Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "project_name",
+                "name": "project_name",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Project Name (legacy filter value)"
+              }
+            ],
+            "tableFields": [
+              {
+                "jimuName": "wa_status",
+                "name": "wa_status",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Status",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "division",
+                "name": "division",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Division / Group",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "assigned_to",
+                "name": "assigned_to",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Assigned To",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "location_name",
+                "name": "location_name",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Location",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "title",
+                "name": "title",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Assignment",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "priority",
+                "name": "priority",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Priority",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "start_time",
+                "name": "start_time",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Start",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                },
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "end_time",
+                "name": "end_time",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "End",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                },
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              }
+            ],
+            "overrideGeneralSettings": false,
+            "enableAttachments": false,
+            "enableEdit": false,
+            "allowCsv": false,
+            "enableSearch": false,
+            "searchFields": [],
+            "enableRefresh": true,
+            "enableShowHideColumn": true,
+            "enableSelect": true,
+            "enableDelete": false,
+            "selectMode": "SINGLE",
+            "showCount": true,
+            "layerHonorMode": "CUSTOM",
+            "headerFontSetting": {
+              "backgroundColor": "",
+              "fontSize": 14,
+              "bold": false,
+              "color": ""
+            },
+            "columnSetting": {
+              "responsiveType": "FIXED",
+              "columnWidth": 200,
+              "wrapText": false,
+              "textAlign": "start"
+            }
+          },
+          {
+            "id": "dataSource_21-wri_cop_board-wri_cop_board_res-1",
+            "name": "Resources",
+            "useDataSource": {
+              "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_res",
+              "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_res",
+              "rootDataSourceId": "dataSource_21",
+              "fields": [
+                "resource_type",
+                "identification",
+                "status",
+                "division",
+                "tf_unit_id",
+                "quantity",
+                "eta",
+                "boom_ft",
+                "organization_code"
+              ]
+            },
+            "allFields": [
+              {
+                "jimuName": "OBJECTID",
+                "name": "OBJECTID",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeOID",
+                "alias": "OBJECTID"
+              },
+              {
+                "jimuName": "GlobalID",
+                "name": "GlobalID",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGlobalID",
+                "alias": "GlobalID"
+              },
+              {
+                "jimuName": "resource_id",
+                "name": "resource_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "resource_id"
+              },
+              {
+                "jimuName": "incident_id",
+                "name": "incident_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "incident_id"
+              },
+              {
+                "jimuName": "organization_code",
+                "name": "organization_code",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "organization_code"
+              },
+              {
+                "jimuName": "resource_kind",
+                "name": "resource_kind",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "resource_kind"
+              },
+              {
+                "jimuName": "resource_type",
+                "name": "resource_type",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "resource_type"
+              },
+              {
+                "jimuName": "identification",
+                "name": "identification",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "identification"
+              },
+              {
+                "jimuName": "specification",
+                "name": "specification",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "specification"
+              },
+              {
+                "jimuName": "status",
+                "name": "status",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "status"
+              },
+              {
+                "jimuName": "location_id",
+                "name": "location_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "location_id"
+              },
+              {
+                "jimuName": "source",
+                "name": "source",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "source"
+              },
+              {
+                "jimuName": "request_id",
+                "name": "request_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "request_id"
+              },
+              {
+                "jimuName": "submitted_by",
+                "name": "submitted_by",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "submitted_by"
+              },
+              {
+                "jimuName": "submitted_datetime",
+                "name": "submitted_datetime",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "submitted_datetime",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "wrrl_id",
+                "name": "wrrl_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "WRRL ID"
+              },
+              {
+                "jimuName": "division",
+                "name": "division",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Division / Group"
+              },
+              {
+                "jimuName": "asset_guid",
+                "name": "asset_guid",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGUID",
+                "alias": "Asset GUID"
+              },
+              {
+                "jimuName": "branch",
+                "name": "branch",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Branch"
+              },
+              {
+                "jimuName": "tf_unit_id",
+                "name": "tf_unit_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Task Force / Unit ID"
+              },
+              {
+                "jimuName": "quantity",
+                "name": "quantity",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Quantity"
+              },
+              {
+                "jimuName": "eta",
+                "name": "eta",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "ETA",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "boom_ft",
+                "name": "boom_ft",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Boom (ft)"
+              },
+              {
+                "jimuName": "recovery_edrc",
+                "name": "recovery_edrc",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Recovery EDRC (bbl/day)"
+              },
+              {
+                "jimuName": "liquid_storage",
+                "name": "liquid_storage",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Liquid Storage (bbl)"
+              },
+              {
+                "jimuName": "review_status",
+                "name": "review_status",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Review Status"
+              },
+              {
+                "jimuName": "incident_guid",
+                "name": "incident_guid",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGUID",
+                "alias": "Incident GUID"
+              },
+              {
+                "jimuName": "client",
+                "name": "client",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Client"
+              },
+              {
+                "jimuName": "op_period",
+                "name": "op_period",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeSmallInteger",
+                "alias": "Operational Period"
+              },
+              {
+                "jimuName": "source_created_user",
+                "name": "source_created_user",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Source Created User"
+              },
+              {
+                "jimuName": "source_created_date",
+                "name": "source_created_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Source Created Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "created_by",
+                "name": "created_by",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Created By"
+              },
+              {
+                "jimuName": "created_date",
+                "name": "created_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Created Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "modified_by",
+                "name": "modified_by",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Modified By"
+              },
+              {
+                "jimuName": "modified_date",
+                "name": "modified_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Modified Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "project_name",
+                "name": "project_name",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Project Name (legacy filter value)"
+              }
+            ],
+            "tableFields": [
+              {
+                "jimuName": "resource_type",
+                "name": "resource_type",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Type",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "identification",
+                "name": "identification",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Identification",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "status",
+                "name": "status",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Status",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "division",
+                "name": "division",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Division / Group",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "tf_unit_id",
+                "name": "tf_unit_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Task Force",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "quantity",
+                "name": "quantity",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Qty",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "eta",
+                "name": "eta",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "ETA",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                },
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "boom_ft",
+                "name": "boom_ft",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Boom ft",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "organization_code",
+                "name": "organization_code",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Org",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              }
+            ],
+            "overrideGeneralSettings": false,
+            "enableAttachments": false,
+            "enableEdit": false,
+            "allowCsv": false,
+            "enableSearch": false,
+            "searchFields": [],
+            "enableRefresh": true,
+            "enableShowHideColumn": true,
+            "enableSelect": true,
+            "enableDelete": false,
+            "selectMode": "SINGLE",
+            "showCount": true,
+            "layerHonorMode": "CUSTOM",
+            "headerFontSetting": {
+              "backgroundColor": "",
+              "fontSize": 14,
+              "bold": false,
+              "color": ""
+            },
+            "columnSetting": {
+              "responsiveType": "FIXED",
+              "columnWidth": 200,
+              "wrapText": false,
+              "textAlign": "start"
+            }
+          },
+          {
+            "id": "dataSource_21-wri_cop_board-19b108c91df-layer-223-19b1080d8e8-layer-213-1",
+            "name": "Recon",
+            "useDataSource": {
+              "dataSourceId": "dataSource_21-wri_cop_board-19b108c91df-layer-223-19b1080d8e8-layer-213",
+              "mainDataSourceId": "dataSource_21-wri_cop_board-19b108c91df-layer-223-19b1080d8e8-layer-213",
+              "rootDataSourceId": "dataSource_21",
+              "fields": [
+                "observation_datetime",
+                "observations_wri",
+                "response_actions_wri",
+                "name_wri",
+                "affiliation",
+                "description"
               ]
             },
             "allFields": [
@@ -5352,540 +6109,188 @@
                 "name": "objectid",
                 "type": "NUMBER",
                 "esriType": "esriFieldTypeOID",
-                "alias": "ObjectID",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 0
-                }
+                "alias": "ObjectID"
               },
               {
                 "jimuName": "globalid",
                 "name": "globalid",
                 "type": "STRING",
                 "esriType": "esriFieldTypeGlobalID",
-                "alias": "GlobalID",
-                "format": null
+                "alias": "GlobalID"
               },
               {
                 "jimuName": "logo",
                 "name": "logo",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "logo",
-                "format": null
+                "alias": "logo"
               },
               {
-                "jimuName": "note",
-                "name": "note",
+                "jimuName": "project",
+                "name": "project",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Complete sections applicable to the incident. Final HASP will be sent to your email. Use final hasp to provide a safety briefing.",
-                "format": null
+                "alias": "Project"
               },
               {
-                "jimuName": "project_name",
-                "name": "project_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Project Name",
-                "format": null
-              },
-              {
-                "jimuName": "date",
-                "name": "date",
+                "jimuName": "observation_datetime",
+                "name": "observation_datetime",
                 "type": "DATE",
                 "esriType": "esriFieldTypeDate",
-                "alias": "Date",
-                "format": null
+                "alias": "Observation Date/Time",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
               },
               {
-                "jimuName": "location",
-                "name": "location",
+                "jimuName": "wri",
+                "name": "wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Location",
-                "format": null
+                "alias": "Are you a WRI Employee?"
               },
               {
-                "jimuName": "mp_track",
-                "name": "mp_track",
+                "jimuName": "name_wri",
+                "name": "name_wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Milepost/Track Number",
-                "format": null
-              },
-              {
-                "jimuName": "full_name",
-                "name": "full_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "WRI Employee Name",
-                "format": null
+                "alias": "Name"
               },
               {
                 "jimuName": "other_name",
                 "name": "other_name",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Other Name",
-                "format": null
+                "alias": "Name"
               },
               {
-                "jimuName": "email",
-                "name": "email",
+                "jimuName": "observations_wri",
+                "name": "observations_wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Your Email",
-                "format": null
+                "alias": "Observations"
               },
               {
-                "jimuName": "op_start",
-                "name": "op_start",
-                "type": "DATE",
-                "esriType": "esriFieldTypeDate",
-                "alias": "Operational Period Start",
-                "format": null
-              },
-              {
-                "jimuName": "op_end",
-                "name": "op_end",
-                "type": "DATE",
-                "esriType": "esriFieldTypeDate",
-                "alias": "Operational Period End",
-                "format": null
-              },
-              {
-                "jimuName": "project_lead",
-                "name": "project_lead",
+                "jimuName": "observations_other_wri",
+                "name": "observations_other_wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Project Lead",
-                "format": null
+                "alias": "Other"
               },
               {
-                "jimuName": "other_pl",
-                "name": "other_pl",
+                "jimuName": "obs_riv_hazards",
+                "name": "obs_riv_hazards",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Other Lead Name",
-                "format": null
+                "alias": "River Hazards"
               },
               {
-                "jimuName": "lead_phone",
-                "name": "lead_phone",
+                "jimuName": "injuries_wri",
+                "name": "injuries_wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Lead Cell Phone",
-                "format": null
+                "alias": "Injuries"
               },
               {
-                "jimuName": "safety_officer",
-                "name": "safety_officer",
+                "jimuName": "observations_copy_other_wri",
+                "name": "observations_copy_other_wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Safety Officer",
-                "format": null
+                "alias": "Other"
               },
               {
-                "jimuName": "other_sofr",
-                "name": "other_sofr",
+                "jimuName": "response_actions_wri",
+                "name": "response_actions_wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Other SOFR Name",
-                "format": null
+                "alias": "Response Actions"
               },
               {
-                "jimuName": "sofr_phone",
-                "name": "sofr_phone",
+                "jimuName": "response_actions_other_wri",
+                "name": "response_actions_other_wri",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "SOFR Cell Phone",
-                "format": null
+                "alias": "Other"
               },
               {
-                "jimuName": "asst_safety_officer",
-                "name": "asst_safety_officer",
+                "jimuName": "name",
+                "name": "name",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Assistant Safety Officer",
-                "format": null
+                "alias": "Name"
               },
               {
-                "jimuName": "other_asofr",
-                "name": "other_asofr",
+                "jimuName": "affiliation",
+                "name": "affiliation",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Other ASOFR Name",
-                "format": null
+                "alias": "Affiliation"
               },
               {
-                "jimuName": "aso_phone",
-                "name": "aso_phone",
+                "jimuName": "untitled_question_8_other",
+                "name": "untitled_question_8_other",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "ASOFR Cell Phone",
-                "format": null
+                "alias": "Other"
               },
               {
-                "jimuName": "operations_officer",
-                "name": "operations_officer",
+                "jimuName": "affiliation_description",
+                "name": "affiliation_description",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Operations Officer",
-                "format": null
+                "alias": "Affiliation Description"
               },
               {
-                "jimuName": "other_osc",
-                "name": "other_osc",
+                "jimuName": "observations",
+                "name": "observations",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Other OSC Name",
-                "format": null
+                "alias": "Observations"
               },
               {
-                "jimuName": "osc_phone",
-                "name": "osc_phone",
+                "jimuName": "observations_other",
+                "name": "observations_other",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "OSC Cell Phone",
-                "format": null
+                "alias": "Other"
               },
               {
-                "jimuName": "temperature",
-                "name": "temperature",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeDouble",
-                "alias": "Temperature (°F)",
-                "format": {
-                  "digitSeparator": true,
-                  "places": 2
-                }
-              },
-              {
-                "jimuName": "wind_speed",
-                "name": "wind_speed",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeDouble",
-                "alias": "Wind Speed",
-                "format": {
-                  "digitSeparator": true,
-                  "places": 2
-                }
-              },
-              {
-                "jimuName": "wind_direction",
-                "name": "wind_direction",
+                "jimuName": "injuries",
+                "name": "injuries",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Wind Direction",
-                "format": null
+                "alias": "Injuries"
               },
               {
-                "jimuName": "weather_conditions",
-                "name": "weather_conditions",
+                "jimuName": "observations_copy_other",
+                "name": "observations_copy_other",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Weather Conditions",
-                "format": null
+                "alias": "Other"
               },
               {
-                "jimuName": "humidity",
-                "name": "humidity",
+                "jimuName": "response_actions",
+                "name": "response_actions",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Humidity (%)",
-                "format": null
+                "alias": "Response Actions"
               },
               {
-                "jimuName": "stop_work",
-                "name": "stop_work",
+                "jimuName": "response_actions_other",
+                "name": "response_actions_other",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Briefing:",
-                "format": null
+                "alias": "Other"
               },
               {
-                "jimuName": "hospital_name",
-                "name": "hospital_name",
+                "jimuName": "description",
+                "name": "description",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Hospital Name",
-                "format": null
-              },
-              {
-                "jimuName": "hospital_phone",
-                "name": "hospital_phone",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Hospital Phone",
-                "format": null
-              },
-              {
-                "jimuName": "emergency_meeting_location",
-                "name": "emergency_meeting_location",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Emergency Meeting Location",
-                "format": null
-              },
-              {
-                "jimuName": "evacuation_route",
-                "name": "evacuation_route",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Evacuation Route",
-                "format": null
-              },
-              {
-                "jimuName": "first_aid_kit",
-                "name": "first_aid_kit",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "First Aid Kit Location",
-                "format": null
-              },
-              {
-                "jimuName": "aed",
-                "name": "aed",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "AED",
-                "format": null
-              },
-              {
-                "jimuName": "litter",
-                "name": "litter",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Litter",
-                "format": null
-              },
-              {
-                "jimuName": "cpr_assigned",
-                "name": "cpr_assigned",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "CPR Assigned To",
-                "format": null
-              },
-              {
-                "jimuName": "first_aid_assigned",
-                "name": "first_aid_assigned",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "First Aid Assigned To",
-                "format": null
-              },
-              {
-                "jimuName": "call_911_assigned",
-                "name": "call_911_assigned",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "911 Call Assigned To",
-                "format": null
-              },
-              {
-                "jimuName": "hazard_types",
-                "name": "hazard_types",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Hazard Types Present",
-                "format": null
-              },
-              {
-                "jimuName": "hazard_description_other",
-                "name": "hazard_description_other",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Describe Other",
-                "format": null
-              },
-              {
-                "jimuName": "ppe_level",
-                "name": "ppe_level",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "PPE Level Required for entry",
-                "format": null
-              },
-              {
-                "jimuName": "ppe_equip",
-                "name": "ppe_equip",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "PPE",
-                "format": null
-              },
-              {
-                "jimuName": "other_ppe",
-                "name": "other_ppe",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Other PPE:",
-                "format": null
-              },
-              {
-                "jimuName": "ff_cartridge_type",
-                "name": "ff_cartridge_type",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Air Purifying Respirator FF (Cartridge Type):",
-                "format": null
-              },
-              {
-                "jimuName": "hf_cartidge_type",
-                "name": "hf_cartidge_type",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Air Purifying Respirator HF (Cartridge Type):",
-                "format": null
-              },
-              {
-                "jimuName": "track_type",
-                "name": "track_type",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Type",
-                "format": null
-              },
-              {
-                "jimuName": "track_speed",
-                "name": "track_speed",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeDouble",
-                "alias": "Track Speed",
-                "format": {
-                  "digitSeparator": true,
-                  "places": 2
-                }
-              },
-              {
-                "jimuName": "protection_type",
-                "name": "protection_type",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Protection Type",
-                "format": null
-              },
-              {
-                "jimuName": "track_numbers",
-                "name": "track_numbers",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Number(s)",
-                "format": null
-              },
-              {
-                "jimuName": "track_limits_start",
-                "name": "track_limits_start",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Limits (Start)",
-                "format": null
-              },
-              {
-                "jimuName": "track_limits_end",
-                "name": "track_limits_end",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Limits (End)",
-                "format": null
-              },
-              {
-                "jimuName": "track_time_start",
-                "name": "track_time_start",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Protection Start Time",
-                "format": null
-              },
-              {
-                "jimuName": "track_time_end",
-                "name": "track_time_end",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Protection End Time",
-                "format": null
-              },
-              {
-                "jimuName": "adjacent_track",
-                "name": "adjacent_track",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Adjacent Track Protection Required?",
-                "format": null
-              },
-              {
-                "jimuName": "adjacent_track_limits_st",
-                "name": "adjacent_track_limits_st",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Adjacent Track Limits (Start)",
-                "format": null
-              },
-              {
-                "jimuName": "adjacent_track_limits_end",
-                "name": "adjacent_track_limits_end",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Adjacent Track Limits (End)",
-                "format": null
-              },
-              {
-                "jimuName": "adjacent_time_start",
-                "name": "adjacent_time_start",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Adjacent Track Start Time",
-                "format": null
-              },
-              {
-                "jimuName": "adjacent_time_end",
-                "name": "adjacent_time_end",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Adjacent Track End Time",
-                "format": null
-              },
-              {
-                "jimuName": "eic_name",
-                "name": "eic_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Employee in Charge Name",
-                "format": null
-              },
-              {
-                "jimuName": "eic_phone",
-                "name": "eic_phone",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "EIC Phone",
-                "format": null
-              },
-              {
-                "jimuName": "response",
-                "name": "response",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Brief Description of Plan",
-                "format": null
-              },
-              {
-                "jimuName": "safety_briefing_time",
-                "name": "safety_briefing_time",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Time",
-                "format": null
-              },
-              {
-                "jimuName": "hasp_notes",
-                "name": "hasp_notes",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Describe:",
-                "format": null
+                "alias": "Description"
               },
               {
                 "jimuName": "CreationDate",
@@ -5893,15 +6298,19 @@
                 "type": "DATE",
                 "esriType": "esriFieldTypeDate",
                 "alias": "CreationDate",
-                "format": null
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
               },
               {
                 "jimuName": "Creator",
                 "name": "Creator",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Creator",
-                "format": null
+                "alias": "Creator"
               },
               {
                 "jimuName": "EditDate",
@@ -5909,1006 +6318,459 @@
                 "type": "DATE",
                 "esriType": "esriFieldTypeDate",
                 "alias": "EditDate",
-                "format": null
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
               },
               {
                 "jimuName": "Editor",
                 "name": "Editor",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Editor",
-                "format": null
-              },
-              {
-                "jimuName": "website_weather",
-                "name": "website_weather",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "NWS GIS Weather",
-                "format": null
+                "alias": "Editor"
               },
               {
                 "jimuName": "client_name",
                 "name": "client_name",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Client Name",
-                "format": null
+                "alias": "Client Name:"
               },
               {
-                "jimuName": "other_client",
-                "name": "other_client",
+                "jimuName": "client_other",
+                "name": "client_other",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Other Client Name",
-                "format": null
+                "alias": "Other Client Name:"
+              },
+              {
+                "jimuName": "current_planned",
+                "name": "current_planned",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Current or Planned?"
+              },
+              {
+                "jimuName": "instructions",
+                "name": "instructions",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Make only one selection from categories below: Observation, Injuries, or Response Actions"
               }
             ],
             "tableFields": [
+              {
+                "jimuName": "observation_datetime",
+                "name": "observation_datetime",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Time",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                },
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "observations_wri",
+                "name": "observations_wri",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Category",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "response_actions_wri",
+                "name": "response_actions_wri",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Type",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "name_wri",
+                "name": "name_wri",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Reporter",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "affiliation",
+                "name": "affiliation",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Affiliation",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "description",
+                "name": "description",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Description",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              }
+            ],
+            "overrideGeneralSettings": false,
+            "enableAttachments": false,
+            "enableEdit": false,
+            "allowCsv": false,
+            "enableSearch": false,
+            "searchFields": [],
+            "enableRefresh": true,
+            "enableShowHideColumn": true,
+            "enableSelect": true,
+            "enableDelete": false,
+            "selectMode": "SINGLE",
+            "showCount": true,
+            "layerHonorMode": "CUSTOM",
+            "headerFontSetting": {
+              "backgroundColor": "",
+              "fontSize": 14,
+              "bold": false,
+              "color": ""
+            },
+            "columnSetting": {
+              "responsiveType": "FIXED",
+              "columnWidth": 200,
+              "wrapText": false,
+              "textAlign": "start"
+            }
+          },
+          {
+            "id": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_current_ro-1",
+            "name": "Boom (deployed)",
+            "useDataSource": {
+              "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_current_ro",
+              "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_current_ro",
+              "rootDataSourceId": "dataSource_21",
+              "fields": [
+                "boom_id",
+                "boom_type",
+                "boom_status",
+                "length_ft",
+                "deployed_at",
+                "recovered_at",
+                "division",
+                "tf_unit_id"
+              ]
+            },
+            "allFields": [
+              {
+                "jimuName": "OBJECTID",
+                "name": "OBJECTID",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeOID",
+                "alias": "OBJECTID"
+              },
+              {
+                "jimuName": "GlobalID",
+                "name": "GlobalID",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGlobalID",
+                "alias": "GlobalID"
+              },
+              {
+                "jimuName": "boom_id",
+                "name": "boom_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Boom ID"
+              },
+              {
+                "jimuName": "boom_type",
+                "name": "boom_type",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Boom Type"
+              },
+              {
+                "jimuName": "boom_status",
+                "name": "boom_status",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Status"
+              },
+              {
+                "jimuName": "length_ft",
+                "name": "length_ft",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Length (ft)"
+              },
+              {
+                "jimuName": "deployed_at",
+                "name": "deployed_at",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Deployed",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "recovered_at",
+                "name": "recovered_at",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Recovered",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "division",
+                "name": "division",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Division / Group"
+              },
+              {
+                "jimuName": "tf_unit_id",
+                "name": "tf_unit_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Task Force Unit"
+              },
+              {
+                "jimuName": "notes",
+                "name": "notes",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Notes"
+              },
+              {
+                "jimuName": "incident_guid",
+                "name": "incident_guid",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGUID",
+                "alias": "Incident GUID"
+              },
+              {
+                "jimuName": "client",
+                "name": "client",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Client"
+              },
+              {
+                "jimuName": "incident_id",
+                "name": "incident_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Incident ID"
+              },
+              {
+                "jimuName": "op_period",
+                "name": "op_period",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeSmallInteger",
+                "alias": "Operational Period"
+              },
               {
                 "jimuName": "project_name",
                 "name": "project_name",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Project Name",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
+                "alias": "Project Name (legacy filter value)"
               },
               {
-                "jimuName": "date",
-                "name": "date",
+                "jimuName": "source_created_user",
+                "name": "source_created_user",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Source Created User"
+              },
+              {
+                "jimuName": "source_created_date",
+                "name": "source_created_date",
                 "type": "DATE",
                 "esriType": "esriFieldTypeDate",
-                "alias": "Date",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "safety_officer",
-                "name": "safety_officer",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Safety Officer",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "sofr_phone",
-                "name": "sofr_phone",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "SOFR Cell Phone",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "weather_conditions",
-                "name": "weather_conditions",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Weather Conditions",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "hospital_name",
-                "name": "hospital_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Hospital Name",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "hospital_phone",
-                "name": "hospital_phone",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Hospital Phone",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "protection_type",
-                "name": "protection_type",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Protection Type",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "track_numbers",
-                "name": "track_numbers",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Number(s)",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "track_limits_start",
-                "name": "track_limits_start",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Limits (Start)",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "track_limits_end",
-                "name": "track_limits_end",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Limits (End)",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "track_time_start",
-                "name": "track_time_start",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Protection Start Time",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "track_time_end",
-                "name": "track_time_end",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Track Protection End Time",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "eic_name",
-                "name": "eic_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Employee in Charge Name",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "eic_phone",
-                "name": "eic_phone",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "EIC Phone",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              }
-            ],
-            "overrideGeneralSettings": false,
-            "enableAttachments": false,
-            "enableEdit": false,
-            "allowCsv": false,
-            "enableSearch": false,
-            "searchFields": [],
-            "enableRefresh": true,
-            "enableShowHideColumn": true,
-            "enableSelect": true,
-            "enableDelete": false,
-            "selectMode": "SINGLE",
-            "showCount": true,
-            "headerFontSetting": {
-              "backgroundColor": "",
-              "fontSize": 14,
-              "bold": false,
-              "color": ""
-            },
-            "columnSetting": {
-              "responsiveType": "FIXED",
-              "columnWidth": 200,
-              "wrapText": false,
-              "textAlign": "start"
-            },
-            "layerHonorMode": "CUSTOM"
-          },
-          {
-            "id": "dataSource_21-1958bd5ca68-layer-241-19aefc58324-layer-178-2",
-            "name": "Vessel Operations Plan (WRI)",
-            "useDataSource": {
-              "dataSourceId": "dataSource_21-1958bd5ca68-layer-241-19aefc58324-layer-178",
-              "mainDataSourceId": "dataSource_21-1958bd5ca68-layer-241-19aefc58324-layer-178",
-              "rootDataSourceId": "dataSource_21",
-              "fields": [
-                "date_time",
-                "departure_return",
-                "vessel_name",
-                "operator",
-                "technician",
-                "operational_plan_taskdestinatio",
-                "email",
-                "client"
-              ]
-            },
-            "allFields": [
-              {
-                "jimuName": "objectid",
-                "name": "objectid",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeOID",
-                "alias": "ObjectID",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 0
+                "alias": "Source Created Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
                 }
               },
               {
-                "jimuName": "globalid",
-                "name": "globalid",
-                "type": "STRING",
-                "esriType": "esriFieldTypeGlobalID",
-                "alias": "GlobalID",
-                "format": null
-              },
-              {
-                "jimuName": "logo",
-                "name": "logo",
+                "jimuName": "created_by",
+                "name": "created_by",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "logo",
-                "format": null
+                "alias": "Created By"
               },
               {
-                "jimuName": "spill_incident_name",
-                "name": "spill_incident_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Spill/Incident Name",
-                "format": null
-              },
-              {
-                "jimuName": "date_time",
-                "name": "date_time",
+                "jimuName": "created_date",
+                "name": "created_date",
                 "type": "DATE",
                 "esriType": "esriFieldTypeDate",
-                "alias": "Date Time",
-                "format": null
-              },
-              {
-                "jimuName": "departure_return",
-                "name": "departure_return",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Departure/Return",
-                "format": null
-              },
-              {
-                "jimuName": "vessel_name",
-                "name": "vessel_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Vessel Name",
-                "format": null
-              },
-              {
-                "jimuName": "vess_other",
-                "name": "vess_other",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Other",
-                "format": null
-              },
-              {
-                "jimuName": "operator",
-                "name": "operator",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Operator",
-                "format": null
-              },
-              {
-                "jimuName": "untitled_question_17_other",
-                "name": "untitled_question_17_other",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Other",
-                "format": null
-              },
-              {
-                "jimuName": "technician",
-                "name": "technician",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Technician",
-                "format": null
-              },
-              {
-                "jimuName": "operational_plan_taskdestinatio",
-                "name": "operational_plan_taskdestinatio",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Operational Plan: Task/Destination/Equipment/Passengers",
-                "format": null
-              },
-              {
-                "jimuName": "river_flow",
-                "name": "river_flow",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeDouble",
-                "alias": "River Flow",
-                "format": {
-                  "digitSeparator": true,
-                  "places": 2
+                "alias": "Created Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
                 }
               },
               {
-                "jimuName": "current_temp",
-                "name": "current_temp",
+                "jimuName": "modified_by",
+                "name": "modified_by",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Temperature (F)",
-                "format": null
+                "alias": "Modified By"
               },
               {
-                "jimuName": "current_wind",
-                "name": "current_wind",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Wind Speed",
-                "format": null
-              },
-              {
-                "jimuName": "wind_direction",
-                "name": "wind_direction",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Wind Direction",
-                "format": null
-              },
-              {
-                "jimuName": "visibility",
-                "name": "visibility",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Visibility",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_plugs_in",
-                "name": "pre_float_checklist_plugs_in",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_plugs_in",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_question_2",
-                "name": "pre_float_checklist_question_2",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_question_2",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_question_3",
-                "name": "pre_float_checklist_question_3",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_question_3",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_extra_fuel",
-                "name": "pre_float_checklist_extra_fuel",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_extra_fuel",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_pfds",
-                "name": "pre_float_checklist_pfds",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_pfds",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_helmets",
-                "name": "pre_float_checklist_helmets",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_helmets",
-                "format": null
-              },
-              {
-                "jimuName": "thermal_layers",
-                "name": "thermal_layers",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "thermal_layers",
-                "format": null
-              },
-              {
-                "jimuName": "fire_extinguisher",
-                "name": "fire_extinguisher",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "fire_extinguisher",
-                "format": null
-              },
-              {
-                "jimuName": "audio_distress",
-                "name": "audio_distress",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "audio_distress",
-                "format": null
-              },
-              {
-                "jimuName": "navigation_lights",
-                "name": "navigation_lights",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "navigation_lights",
-                "format": null
-              },
-              {
-                "jimuName": "fuel",
-                "name": "fuel",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "fuel",
-                "format": null
-              },
-              {
-                "jimuName": "anchor",
-                "name": "anchor",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "anchor",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_bilge_devic",
-                "name": "pre_float_checklist_bilge_devic",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_bilge_devic",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_throw_bag",
-                "name": "pre_float_checklist_throw_bag",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_throw_bag",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_oarspaddles",
-                "name": "pre_float_checklist_oarspaddles",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_oarspaddles",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_boat_hook",
-                "name": "pre_float_checklist_boat_hook",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_boat_hook",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_first_aid",
-                "name": "pre_float_checklist_first_aid",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_first_aid",
-                "format": null
-              },
-              {
-                "jimuName": "bow_line",
-                "name": "bow_line",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "bow_line",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_bumpers",
-                "name": "pre_float_checklist_bumpers",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_bumpers",
-                "format": null
-              },
-              {
-                "jimuName": "radio",
-                "name": "radio",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "radio",
-                "format": null
-              },
-              {
-                "jimuName": "throwable",
-                "name": "throwable",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "throwable",
-                "format": null
-              },
-              {
-                "jimuName": "ops_map",
-                "name": "ops_map",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "ops_map",
-                "format": null
-              },
-              {
-                "jimuName": "registration",
-                "name": "registration",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "registration",
-                "format": null
-              },
-              {
-                "jimuName": "lanyard",
-                "name": "lanyard",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "lanyard",
-                "format": null
-              },
-              {
-                "jimuName": "absorbents",
-                "name": "absorbents",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "absorbents",
-                "format": null
-              },
-              {
-                "jimuName": "flashlight",
-                "name": "flashlight",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "flashlight",
-                "format": null
-              },
-              {
-                "jimuName": "pre_float_checklist_extra_oil",
-                "name": "pre_float_checklist_extra_oil",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "pre_float_checklist_extra_oil",
-                "format": null
-              },
-              {
-                "jimuName": "transom_plugs",
-                "name": "transom_plugs",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "transom_plugs",
-                "format": null
-              },
-              {
-                "jimuName": "unplug_trailer_lights",
-                "name": "unplug_trailer_lights",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "unplug_trailer_lights",
-                "format": null
-              },
-              {
-                "jimuName": "operator_date",
-                "name": "operator_date",
+                "jimuName": "modified_date",
+                "name": "modified_date",
                 "type": "DATE",
                 "esriType": "esriFieldTypeDate",
-                "alias": "Date",
-                "format": null
-              },
-              {
-                "jimuName": "technitian_date",
-                "name": "technitian_date",
-                "type": "DATE",
-                "esriType": "esriFieldTypeDate",
-                "alias": "Date",
-                "format": null
-              },
-              {
-                "jimuName": "CreationDate",
-                "name": "CreationDate",
-                "type": "DATE",
-                "esriType": "esriFieldTypeDate",
-                "alias": "CreationDate",
-                "format": null
-              },
-              {
-                "jimuName": "Creator",
-                "name": "Creator",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Creator",
-                "format": null
-              },
-              {
-                "jimuName": "EditDate",
-                "name": "EditDate",
-                "type": "DATE",
-                "esriType": "esriFieldTypeDate",
-                "alias": "EditDate",
-                "format": null
-              },
-              {
-                "jimuName": "Editor",
-                "name": "Editor",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Editor",
-                "format": null
-              },
-              {
-                "jimuName": "prepared_by",
-                "name": "prepared_by",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Prepared By",
-                "format": null
-              },
-              {
-                "jimuName": "email",
-                "name": "email",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Email",
-                "format": null
-              },
-              {
-                "jimuName": "client",
-                "name": "client",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Client",
-                "format": null
-              },
-              {
-                "jimuName": "other_client",
-                "name": "other_client",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Other:",
-                "format": null
-              }
-            ],
-            "tableFields": [
-              {
-                "jimuName": "date_time",
-                "name": "date_time",
-                "type": "DATE",
-                "esriType": "esriFieldTypeDate",
-                "alias": "Date Time",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "departure_return",
-                "name": "departure_return",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Departure/Return",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "vessel_name",
-                "name": "vessel_name",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Vessel Name",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "operator",
-                "name": "operator",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Operator",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "technician",
-                "name": "technician",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Technician",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "operational_plan_taskdestinatio",
-                "name": "operational_plan_taskdestinatio",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Operational Plan: Task/Destination/Equipment/Passengers",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "email",
-                "name": "email",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Email",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "client",
-                "name": "client",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Client",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              }
-            ],
-            "overrideGeneralSettings": false,
-            "enableAttachments": false,
-            "enableEdit": false,
-            "allowCsv": false,
-            "enableSearch": false,
-            "searchFields": [],
-            "enableRefresh": true,
-            "enableShowHideColumn": true,
-            "enableSelect": true,
-            "enableDelete": false,
-            "selectMode": "SINGLE",
-            "showCount": true,
-            "headerFontSetting": {
-              "backgroundColor": "",
-              "fontSize": 14,
-              "bold": false,
-              "color": ""
-            },
-            "columnSetting": {
-              "responsiveType": "FIXED",
-              "columnWidth": 200,
-              "wrapText": false,
-              "textAlign": "start"
-            },
-            "layerHonorMode": "CUSTOM"
-          },
-          {
-            "id": "dataSource_21-196452325c8-layer-293-1964c0bf816-layer-292-1964c0bfc1e-layer-293-dataView_1-13",
-            "name": "Current Boom",
-            "useDataSource": {
-              "dataSourceId": "dataSource_21-196452325c8-layer-293-1964c0bf816-layer-292-1964c0bfc1e-layer-293-dataView_1",
-              "mainDataSourceId": "dataSource_21-196452325c8-layer-293-1964c0bf816-layer-292-1964c0bfc1e-layer-293",
-              "dataViewId": "dataView_1",
-              "rootDataSourceId": "dataSource_21",
-              "fields": [
-                "OBJECTID",
-                "Client",
-                "ProjectName",
-                "Length",
-                "USAnchor",
-                "DSAnchor",
-                "Shape__Length",
-                "Location"
-              ]
-            },
-            "allFields": [
-              {
-                "jimuName": "OBJECTID",
-                "name": "OBJECTID",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeOID",
-                "alias": "OBJECTID",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 0
+                "alias": "Modified Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
                 }
               },
               {
-                "jimuName": "Client",
-                "name": "Client",
+                "jimuName": "app_version",
+                "name": "app_version",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Client",
-                "format": null
+                "alias": "App Version"
               },
               {
-                "jimuName": "ProjectName",
-                "name": "ProjectName",
+                "jimuName": "source_device",
+                "name": "source_device",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "ProjectName",
-                "format": null
-              },
-              {
-                "jimuName": "Length",
-                "name": "Length",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeInteger",
-                "alias": "Boom Length",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 0
-                }
-              },
-              {
-                "jimuName": "USAnchor",
-                "name": "USAnchor",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Upstream Anchor",
-                "format": null
-              },
-              {
-                "jimuName": "DSAnchor",
-                "name": "DSAnchor",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Downstream Anchor",
-                "format": null
+                "alias": "Source Device"
               },
               {
                 "jimuName": "Shape__Length",
                 "name": "Shape__Length",
                 "type": "NUMBER",
                 "esriType": "esriFieldTypeDouble",
-                "alias": "SHAPE__Length",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 6
-                }
+                "alias": "Shape__Length"
               }
             ],
             "tableFields": [
               {
-                "jimuName": "OBJECTID",
-                "name": "OBJECTID",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeOID",
-                "alias": "OBJECTID",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 0
-                },
+                "jimuName": "boom_id",
+                "name": "boom_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Boom ID",
                 "editAuthority": false,
                 "editable": false,
-                "visible": false
-              },
-              {
-                "jimuName": "Client",
-                "name": "Client",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Client",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "ProjectName",
-                "name": "ProjectName",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "ProjectName",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "Length",
-                "name": "Length",
-                "type": "NUMBER",
-                "esriType": "esriFieldTypeInteger",
-                "alias": "Boom Length",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 0
-                },
-                "editAuthority": true,
-                "editable": true,
                 "visible": true
               },
               {
-                "jimuName": "USAnchor",
-                "name": "USAnchor",
+                "jimuName": "boom_type",
+                "name": "boom_type",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Upstream Anchor",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
+                "alias": "Type",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
               },
               {
-                "jimuName": "DSAnchor",
-                "name": "DSAnchor",
+                "jimuName": "boom_status",
+                "name": "boom_status",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Downstream Anchor",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
-                "visible": false
+                "alias": "Status",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
               },
               {
-                "jimuName": "Shape__Length",
-                "name": "Shape__Length",
+                "jimuName": "length_ft",
+                "name": "length_ft",
                 "type": "NUMBER",
                 "esriType": "esriFieldTypeDouble",
-                "alias": "SHAPE__Length",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 6
+                "alias": "Length ft",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "deployed_at",
+                "name": "deployed_at",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Deployed",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
                 },
                 "editAuthority": false,
                 "editable": false,
-                "visible": false
+                "visible": true
               },
               {
-                "jimuName": "Location",
-                "name": "Location",
+                "jimuName": "recovered_at",
+                "name": "recovered_at",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Recovered",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                },
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "division",
+                "name": "division",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Location",
-                "format": null,
-                "editAuthority": true,
-                "editable": true,
+                "alias": "Division / Group",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "tf_unit_id",
+                "name": "tf_unit_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Task Force",
+                "editAuthority": false,
+                "editable": false,
                 "visible": true
               }
             ],
@@ -6924,264 +6786,303 @@
             "enableDelete": false,
             "selectMode": "SINGLE",
             "showCount": true,
-            "headerFontSetting": {
-              "backgroundColor": "",
-              "fontSize": 14,
-              "bold": false,
-              "color": ""
-            },
-            "columnSetting": {
-              "responsiveType": "FIXED",
-              "columnWidth": 200,
-              "wrapText": false,
-              "textAlign": "start"
-            },
             "layerHonorMode": "CUSTOM",
-            "frozenFields": []
+            "headerFontSetting": {
+              "backgroundColor": "",
+              "fontSize": 14,
+              "bold": false,
+              "color": ""
+            },
+            "columnSetting": {
+              "responsiveType": "FIXED",
+              "columnWidth": 200,
+              "wrapText": false,
+              "textAlign": "start"
+            }
           },
           {
-            "id": "dataSource_21-19b0df5d051-layer-209-19b0e65646e-layer-211-14",
-            "name": "Clean Up Operations - Clean Up Operations",
+            "id": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_planned_ro-1",
+            "name": "Boom (planned)",
             "useDataSource": {
-              "dataSourceId": "dataSource_21-19b0df5d051-layer-209-19b0e65646e-layer-211",
-              "mainDataSourceId": "dataSource_21-19b0df5d051-layer-209-19b0e65646e-layer-211",
+              "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_planned_ro",
+              "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_planned_ro",
               "rootDataSourceId": "dataSource_21",
               "fields": [
-                "Location",
-                "other_loc",
-                "company",
-                "other_comp",
-                "per_num",
-                "description",
-                "status",
-                "project",
-                "client"
+                "boom_id",
+                "boom_type",
+                "boom_status",
+                "length_ft",
+                "division",
+                "tf_unit_id"
               ]
             },
             "allFields": [
               {
-                "jimuName": "objectid",
-                "name": "objectid",
+                "jimuName": "OBJECTID",
+                "name": "OBJECTID",
                 "type": "NUMBER",
                 "esriType": "esriFieldTypeOID",
-                "alias": "ObjectID",
-                "format": {
-                  "digitSeparator": false,
-                  "places": 0
+                "alias": "OBJECTID"
+              },
+              {
+                "jimuName": "GlobalID",
+                "name": "GlobalID",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGlobalID",
+                "alias": "GlobalID"
+              },
+              {
+                "jimuName": "boom_id",
+                "name": "boom_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Boom ID"
+              },
+              {
+                "jimuName": "boom_type",
+                "name": "boom_type",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Boom Type"
+              },
+              {
+                "jimuName": "boom_status",
+                "name": "boom_status",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Status"
+              },
+              {
+                "jimuName": "length_ft",
+                "name": "length_ft",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Length (ft)"
+              },
+              {
+                "jimuName": "deployed_at",
+                "name": "deployed_at",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Deployed",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
                 }
               },
               {
-                "jimuName": "globalid",
-                "name": "globalid",
-                "type": "STRING",
-                "esriType": "esriFieldTypeGlobalID",
-                "alias": "GlobalID",
-                "format": null
-              },
-              {
-                "jimuName": "Location",
-                "name": "Location",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Location Name",
-                "format": null
-              },
-              {
-                "jimuName": "other_loc",
-                "name": "other_loc",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Other Location",
-                "format": null
-              },
-              {
-                "jimuName": "company",
-                "name": "company",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Non-WRI Personnel",
-                "format": null
-              },
-              {
-                "jimuName": "other_comp",
-                "name": "other_comp",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Other Company",
-                "format": null
-              },
-              {
-                "jimuName": "per_num",
-                "name": "per_num",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Personnel Number",
-                "format": null
-              },
-              {
-                "jimuName": "description",
-                "name": "description",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Description",
-                "format": null
-              },
-              {
-                "jimuName": "status",
-                "name": "status",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Status",
-                "format": null
-              },
-              {
-                "jimuName": "CreationDate",
-                "name": "CreationDate",
+                "jimuName": "recovered_at",
+                "name": "recovered_at",
                 "type": "DATE",
                 "esriType": "esriFieldTypeDate",
-                "alias": "CreationDate",
-                "format": null
+                "alias": "Recovered",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
               },
               {
-                "jimuName": "Creator",
-                "name": "Creator",
+                "jimuName": "division",
+                "name": "division",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Creator",
-                "format": null
+                "alias": "Division / Group"
               },
               {
-                "jimuName": "EditDate",
-                "name": "EditDate",
-                "type": "DATE",
-                "esriType": "esriFieldTypeDate",
-                "alias": "EditDate",
-                "format": null
-              },
-              {
-                "jimuName": "Editor",
-                "name": "Editor",
+                "jimuName": "tf_unit_id",
+                "name": "tf_unit_id",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Editor",
-                "format": null
+                "alias": "Task Force Unit"
               },
               {
-                "jimuName": "project",
-                "name": "project",
+                "jimuName": "notes",
+                "name": "notes",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Project",
-                "format": null
+                "alias": "Notes"
+              },
+              {
+                "jimuName": "incident_guid",
+                "name": "incident_guid",
+                "type": "STRING",
+                "esriType": "esriFieldTypeGUID",
+                "alias": "Incident GUID"
               },
               {
                 "jimuName": "client",
                 "name": "client",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Client",
-                "format": null
+                "alias": "Client"
+              },
+              {
+                "jimuName": "incident_id",
+                "name": "incident_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Incident ID"
+              },
+              {
+                "jimuName": "op_period",
+                "name": "op_period",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeSmallInteger",
+                "alias": "Operational Period"
+              },
+              {
+                "jimuName": "project_name",
+                "name": "project_name",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Project Name (legacy filter value)"
+              },
+              {
+                "jimuName": "source_created_user",
+                "name": "source_created_user",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Source Created User"
+              },
+              {
+                "jimuName": "source_created_date",
+                "name": "source_created_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Source Created Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "created_by",
+                "name": "created_by",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Created By"
+              },
+              {
+                "jimuName": "created_date",
+                "name": "created_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Created Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "modified_by",
+                "name": "modified_by",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Modified By"
+              },
+              {
+                "jimuName": "modified_date",
+                "name": "modified_date",
+                "type": "DATE",
+                "esriType": "esriFieldTypeDate",
+                "alias": "Modified Date",
+                "fieldFormat": {
+                  "type": "date-time",
+                  "dateStyle": "short",
+                  "hour12": "always",
+                  "timeStyle": "short"
+                }
+              },
+              {
+                "jimuName": "app_version",
+                "name": "app_version",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "App Version"
+              },
+              {
+                "jimuName": "source_device",
+                "name": "source_device",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Source Device"
+              },
+              {
+                "jimuName": "Shape__Length",
+                "name": "Shape__Length",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Shape__Length"
               }
             ],
             "tableFields": [
               {
-                "jimuName": "status",
-                "name": "status",
+                "jimuName": "boom_id",
+                "name": "boom_id",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Boom ID",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "boom_type",
+                "name": "boom_type",
+                "type": "STRING",
+                "esriType": "esriFieldTypeString",
+                "alias": "Type",
+                "editAuthority": false,
+                "editable": false,
+                "visible": true
+              },
+              {
+                "jimuName": "boom_status",
+                "name": "boom_status",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
                 "alias": "Status",
-                "format": null,
                 "editAuthority": false,
-                "editable": true,
+                "editable": false,
                 "visible": true
               },
               {
-                "jimuName": "Location",
-                "name": "Location",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Location Name",
-                "format": null,
+                "jimuName": "length_ft",
+                "name": "length_ft",
+                "type": "NUMBER",
+                "esriType": "esriFieldTypeDouble",
+                "alias": "Length ft",
                 "editAuthority": false,
-                "editable": true,
+                "editable": false,
                 "visible": true
               },
               {
-                "jimuName": "other_loc",
-                "name": "other_loc",
+                "jimuName": "division",
+                "name": "division",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Other Location",
-                "format": null,
+                "alias": "Division / Group",
                 "editAuthority": false,
-                "editable": true,
+                "editable": false,
                 "visible": true
               },
               {
-                "jimuName": "company",
-                "name": "company",
+                "jimuName": "tf_unit_id",
+                "name": "tf_unit_id",
                 "type": "STRING",
                 "esriType": "esriFieldTypeString",
-                "alias": "Non-WRI Personnel",
-                "format": null,
+                "alias": "Task Force",
                 "editAuthority": false,
-                "editable": true,
+                "editable": false,
                 "visible": true
-              },
-              {
-                "jimuName": "other_comp",
-                "name": "other_comp",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Other Company",
-                "format": null,
-                "editAuthority": false,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "per_num",
-                "name": "per_num",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Personnel Number",
-                "format": null,
-                "editAuthority": false,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "description",
-                "name": "description",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Description",
-                "format": null,
-                "editAuthority": false,
-                "editable": true,
-                "visible": true
-              },
-              {
-                "jimuName": "project",
-                "name": "project",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Project",
-                "format": null,
-                "editAuthority": false,
-                "editable": true,
-                "visible": false
-              },
-              {
-                "jimuName": "client",
-                "name": "client",
-                "type": "STRING",
-                "esriType": "esriFieldTypeString",
-                "alias": "Client",
-                "format": null,
-                "editAuthority": false,
-                "editable": true,
-                "visible": false
               }
             ],
             "overrideGeneralSettings": false,
@@ -7196,6 +7097,7 @@
             "enableDelete": false,
             "selectMode": "SINGLE",
             "showCount": true,
+            "layerHonorMode": "CUSTOM",
             "headerFontSetting": {
               "backgroundColor": "",
               "fontSize": 14,
@@ -7207,8 +7109,7 @@
               "columnWidth": 200,
               "wrapText": false,
               "textAlign": "start"
-            },
-            "layerHonorMode": "CUSTOM"
+            }
           }
         ],
         "mapViewsConfig": {},
@@ -7243,72 +7144,75 @@
       "id": "widget_100",
       "useDataSources": [
         {
-          "dataSourceId": "dataSource_21-1958bd5ca68-layer-241-194ce115263-layer-137",
-          "mainDataSourceId": "dataSource_21-1958bd5ca68-layer-241-194ce115263-layer-137",
+          "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_wa",
+          "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_wa",
           "rootDataSourceId": "dataSource_21",
           "fields": [
-            "project_name",
-            "date",
-            "safety_officer",
-            "sofr_phone",
-            "weather_conditions",
-            "hospital_name",
-            "hospital_phone",
-            "protection_type",
-            "track_numbers",
-            "track_limits_start",
-            "track_limits_end",
-            "track_time_start",
-            "track_time_end",
-            "eic_name",
-            "eic_phone"
+            "wa_status",
+            "division",
+            "assigned_to",
+            "location_name",
+            "title",
+            "priority",
+            "start_time",
+            "end_time"
           ]
         },
         {
-          "dataSourceId": "dataSource_21-1958bd5ca68-layer-241-19aefc58324-layer-178",
-          "mainDataSourceId": "dataSource_21-1958bd5ca68-layer-241-19aefc58324-layer-178",
+          "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_res",
+          "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_board_res",
           "rootDataSourceId": "dataSource_21",
           "fields": [
-            "date_time",
-            "departure_return",
-            "vessel_name",
-            "operator",
-            "technician",
-            "operational_plan_taskdestinatio",
-            "email",
-            "client"
-          ]
-        },
-        {
-          "dataSourceId": "dataSource_21-196452325c8-layer-293-1964c0bf816-layer-292-1964c0bfc1e-layer-293-dataView_1",
-          "mainDataSourceId": "dataSource_21-196452325c8-layer-293-1964c0bf816-layer-292-1964c0bfc1e-layer-293",
-          "dataViewId": "dataView_1",
-          "rootDataSourceId": "dataSource_21",
-          "fields": [
-            "OBJECTID",
-            "Client",
-            "ProjectName",
-            "Length",
-            "USAnchor",
-            "DSAnchor",
-            "Shape__Length",
-            "Location"
-          ]
-        },
-        {
-          "dataSourceId": "dataSource_21-19b0df5d051-layer-209-19b0e65646e-layer-211",
-          "mainDataSourceId": "dataSource_21-19b0df5d051-layer-209-19b0e65646e-layer-211",
-          "rootDataSourceId": "dataSource_21",
-          "fields": [
-            "Location",
-            "other_loc",
-            "company",
-            "other_comp",
-            "per_num",
-            "description",
+            "resource_type",
+            "identification",
             "status",
-            "project",
-            "client"
+            "division",
+            "tf_unit_id",
+            "quantity",
+            "eta",
+            "boom_ft",
+            "organization_code"
+          ]
+        },
+        {
+          "dataSourceId": "dataSource_21-wri_cop_board-19b108c91df-layer-223-19b1080d8e8-layer-213",
+          "mainDataSourceId": "dataSource_21-wri_cop_board-19b108c91df-layer-223-19b1080d8e8-layer-213",
+          "rootDataSourceId": "dataSource_21",
+          "fields": [
+            "observation_datetime",
+            "observations_wri",
+            "response_actions_wri",
+            "name_wri",
+            "affiliation",
+            "description"
+          ]
+        },
+        {
+          "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_current_ro",
+          "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_current_ro",
+          "rootDataSourceId": "dataSource_21",
+          "fields": [
+            "boom_id",
+            "boom_type",
+            "boom_status",
+            "length_ft",
+            "deployed_at",
+            "recovered_at",
+            "division",
+            "tf_unit_id"
+          ]
+        },
+        {
+          "dataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_planned_ro",
+          "mainDataSourceId": "dataSource_21-wri_cop_board-wri_cop_areas-wri_cop_boom_planned_ro",
+          "rootDataSourceId": "dataSource_21",
+          "fields": [
+            "boom_id",
+            "boom_type",
+            "boom_status",
+            "length_ft",
+            "division",
+            "tf_unit_id"
           ]
         }
       ],
